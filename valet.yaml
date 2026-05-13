@@ -1,0 +1,74 @@
+name: particle-ad-intel-weekly
+display_name: Particle Ad Intel Weekly
+description: >-
+  A weekly podcast-advertising brief built from Particle's sponsor
+  graph — new buyers in your category, who's surging on spend, the
+  shows your competitors keep showing up on. Posts to Slack every
+  Monday morning.
+category: research
+
+example:
+  prompt: "What changed in podcast ads last week?"
+
+story:
+  hero: "Know what your competitors bought in podcast ads — before they tell you."
+  subheadline: >-
+    Every Monday the agent sweeps Particle's advertising tools —
+    new buyers in your space, surging spend, shows your competitors
+    keep appearing on — and posts the read in one tight memo.
+  steps:
+    - role: trigger
+      title: "Every Monday at 07:30."
+      body: >-
+        A weekly cron fires once. The agent grabs the last seven
+        days of advertising activity from Particle.
+    - role: action
+      title: "Walks the sponsor graph."
+      body: >-
+        Pulls the leaderboard, finds new sponsors in your category,
+        and surfaces shows your competitors keep appearing on.
+      catalog: particle-mcp
+    - role: outcome
+      title: "A Monday memo in Slack."
+      body: >-
+        Four sections — Newcomers, Surgers, Competitor Shows, Open
+        Slots — each three or four lines, every claim linked.
+      catalog: slack
+
+connectors:
+  - catalog: particle-mcp
+    description: >-
+      Particle indexes every detected podcast ad — sponsor, read
+      type, placement, and the company graph behind it. The agent
+      uses that to find new buyers in your category, surface
+      week-over-week spend surges, map the shows your competitors
+      keep appearing on, and spot the open slots where they're
+      not. OAuth — no API token to manage.
+    ui:
+      headline: "Connect Particle for podcast ad intelligence."
+      blurb: >-
+        One-click OAuth. Particle indexes every detected ad spot
+        across the world's podcasts — sponsor, read type, placement,
+        and the company graph behind it. The agent uses that to
+        build the Monday brief.
+      done_note: "Particle connected"
+
+channels:
+  - catalog: slack
+    description: >-
+      The agent gets its own Slack bot. Invite it to whichever
+      growth or competitive-intel channel you want the Monday
+      memo posted in. @mention it any time to ask about a
+      specific company, show, or category.
+    ui:
+      headline: "Give Particle Ad Intel a Slack bot."
+      blurb: >-
+        Per-agent Slack app with its own identity. Invite it to a
+        focused channel like #growth and it posts the weekly brief
+        there.
+      done_note: "Bot ready — invite it to a channel"
+
+  - type: cron
+    cron: "30 7 * * 1"
+    timezone: UTC
+    description: "Runs the weekly ad-intel sweep on Mondays at 07:30 UTC (adjust the cron expression and timezone in valet.yaml, and the category / competitor watchlist in SOUL.md's Configuration section)."
